@@ -67,6 +67,7 @@ export default function SiteFooter() {
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link href="/about" className="link-underline text-white/65 hover:text-white">About Us</Link></li>
+            <li><Link href="/projects" className="link-underline text-white/65 hover:text-white">Our Projects</Link></li>
             <li><Link href="/our-team" className="link-underline text-white/65 hover:text-white">Our Team</Link></li>
             <li><Link href="/testimonials" className="link-underline text-white/65 hover:text-white">Testimonials</Link></li>
             <li><Link href="/faq" className="link-underline text-white/65 hover:text-white">FAQ</Link></li>

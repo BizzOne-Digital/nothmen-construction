@@ -4,7 +4,7 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import { resolveImageSrc } from "@/lib/utils";
-import { SERVICE_DEFS } from "@/lib/constants";
+import { PROJECT_PHOTOS } from "@/lib/gallery";
 import type { IProject } from "@/models/Project";
 
 export default function FeaturedProjects({ projects }: { projects: IProject[] }) {
@@ -16,11 +16,11 @@ export default function FeaturedProjects({ projects }: { projects: IProject[] })
           category: p.category,
           image: p.coverImageUrl,
         }))
-      : SERVICE_DEFS.map((s) => ({
-          key: s.slug,
-          title: s.title,
-          category: s.title,
-          image: s.image,
+      : PROJECT_PHOTOS.slice(0, 6).map((src) => ({
+          key: src,
+          title: "",
+          category: "Recent Work",
+          image: src,
         }));
 
   return (
@@ -30,19 +30,18 @@ export default function FeaturedProjects({ projects }: { projects: IProject[] })
           <div className="max-w-xl">
             <Eyebrow>Project Inspiration</Eyebrow>
             <h2 className="mt-3 text-3xl font-bold text-[var(--text-dark)] sm:text-4xl">
-              Renovation Capabilities
+              Our Recent Projects
             </h2>
             <p className="mt-4 text-[var(--text-muted)]">
-              A look at the style and scope of work Northmen Construction
-              delivers. Images below represent our renovation capabilities
-              and design style, not necessarily completed client projects.
+              Real photos from Northmen Construction job sites, showing the
+              quality and finish we deliver on every renovation.
             </p>
           </div>
           <Link
-            href="/contact"
+            href="/projects"
             className="rounded-full bg-[var(--primary-blue)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--blue-dark)]"
           >
-            Start Your Project
+            View All Projects
           </Link>
         </Reveal>
 
@@ -52,7 +51,7 @@ export default function FeaturedProjects({ projects }: { projects: IProject[] })
               <div className="img-zoom card-lift group relative h-72 w-full overflow-hidden rounded-2xl">
                 <Image
                   src={resolveImageSrc(item.image)}
-                  alt={item.title}
+                  alt={item.title || "Northmen Construction renovation project"}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 400px"
@@ -62,7 +61,7 @@ export default function FeaturedProjects({ projects }: { projects: IProject[] })
                   <span className="text-xs font-semibold uppercase tracking-wider text-[var(--blue-light)]">
                     {item.category}
                   </span>
-                  <h3 className="mt-1 text-lg font-bold text-white">{item.title}</h3>
+                  {item.title && <h3 className="mt-1 text-lg font-bold text-white">{item.title}</h3>}
                 </div>
               </div>
             </Reveal>
