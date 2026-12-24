@@ -164,3 +164,5 @@ export const DEMO_TESTIMONIALS = [
     rating: 4,
   },
 ];
+
+export const GOOGLE_REVIEW_URL = "https://share.google/sGyF6JF3MVt1N5sBd";

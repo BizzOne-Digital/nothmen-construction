@@ -1,11 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { PROJECT_CATEGORIES, type ProjectPhoto } from "@/lib/gallery";
 
-export default function ProjectGallery({ photos }: { photos: string[] }) {
+export default function ProjectGallery({ photos: all }: { photos: ProjectPhoto[] }) {
+  const [filter, setFilter] = useState<string>("All");
   const [open, setOpen] = useState<number | null>(null);
+  const photos = useMemo(
+    () => (filter === "All" ? all : all.filter((p) => p.category === filter)),
+    [all, filter]
+  );
+  const tabs = ["All", ...PROJECT_CATEGORIES];
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
@@ -31,22 +38,50 @@ export default function ProjectGallery({ photos }: { photos: string[] }) {
 
   return (
     <>
+      <div className="mb-10 flex flex-wrap justify-center gap-2">
+        {tabs.map((t) => {
+          const count = t === "All" ? all.length : all.filter((p) => p.category === t).length;
+          const active = filter === t;
+          return (
+            <button
+              key={t}
+              type="button"
+              onClick={() => { setFilter(t); setOpen(null); }}
+              className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
+                active
+                  ? "bg-[var(--primary-blue)] text-white"
+                  : "bg-white text-[var(--text-dark)] hover:bg-[var(--light-gray)]"
+              }`}
+              aria-pressed={active}
+            >
+              {t} <span className={active ? "text-white/70" : "text-[var(--text-muted)]"}>({count})</span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {photos.map((src, i) => (
+        {photos.map((photo, i) => (
           <button
-            key={src}
+            key={photo.src}
             type="button"
             onClick={() => setOpen(i)}
             className="img-zoom group relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-blue)]"
             aria-label={`Open project photo ${i + 1}`}
           >
             <Image
-              src={src}
-              alt={`Northmen Construction renovation project photo ${i + 1}`}
+              src={photo.src}
+              alt={`${photo.category}: ${photo.caption ?? "project photo"} by Northmen Construction`}
               fill
               className="object-cover"
               sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 300px"
             />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-left">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--blue-light)]">
+                {photo.category}
+              </span>
+              {photo.caption && <p className="text-xs font-semibold text-white">{photo.caption}</p>}
+            </div>
           </button>
         ))}
       </div>
@@ -76,8 +111,8 @@ export default function ProjectGallery({ photos }: { photos: string[] }) {
           </button>
           <div className="relative h-[80vh] w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
             <Image
-              src={photos[open]}
-              alt={`Northmen Construction renovation project photo ${open + 1}`}
+              src={photos[open].src}
+              alt={`${photos[open].category}: ${photos[open].caption ?? "project photo"} by Northmen Construction`}
               fill
               className="object-contain"
               sizes="100vw"
@@ -93,7 +128,8 @@ export default function ProjectGallery({ photos }: { photos: string[] }) {
             <ChevronRight className="h-7 w-7" />
           </button>
           <p className="absolute bottom-4 text-sm text-white/70">
-            {open + 1} / {photos.length}
+            {photos[open].category}
+            {photos[open].caption ? ` · ${photos[open].caption}` : ""} · {open + 1} / {photos.length}
           </p>
         </div>
       )}

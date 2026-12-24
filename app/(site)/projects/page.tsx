@@ -24,7 +24,7 @@ export default function ProjectsPage() {
             <Eyebrow light>Our Work</Eyebrow>
             <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Our Projects</h1>
             <p className="mt-5 text-white/70">
-              Real photos from our job sites. Click any photo to view it full size.
+              Real photos from our job sites, grouped by project type. Pick a category below, or click any photo to view it full size.
             </p>
           </Reveal>
         </Container>

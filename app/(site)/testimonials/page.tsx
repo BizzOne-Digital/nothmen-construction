@@ -5,7 +5,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import BreadcrumbJsonLd from "@/components/ui/BreadcrumbJsonLd";
 import { getPublishedTestimonials } from "@/lib/data";
-import { DEMO_TESTIMONIALS } from "@/lib/constants";
+import { DEMO_TESTIMONIALS, GOOGLE_REVIEW_URL } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +68,17 @@ export default async function TestimonialsPage() {
               </Reveal>
             ))}
           </div>
+          <div className="mt-12 text-center">
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--primary-blue)] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--blue-dark)]"
+          >
+            <Star size={16} fill="currentColor" />
+            Leave Us a Google Review
+          </a>
+        </div>
         </Container>
       </section>
     </>

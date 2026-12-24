@@ -4,7 +4,7 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import { resolveImageSrc } from "@/lib/utils";
-import { PROJECT_PHOTOS } from "@/lib/gallery";
+import { HOMEPAGE_PHOTOS } from "@/lib/gallery";
 import type { IProject } from "@/models/Project";
 
 export default function FeaturedProjects({ projects }: { projects: IProject[] }) {
@@ -16,11 +16,11 @@ export default function FeaturedProjects({ projects }: { projects: IProject[] })
           category: p.category,
           image: p.coverImageUrl,
         }))
-      : PROJECT_PHOTOS.slice(0, 6).map((src) => ({
-          key: src,
-          title: "",
-          category: "Recent Work",
-          image: src,
+      : HOMEPAGE_PHOTOS.map((ph) => ({
+          key: ph.src,
+          title: ph.caption ?? "",
+          category: ph.category,
+          image: ph.src,
         }));
 
   return (
